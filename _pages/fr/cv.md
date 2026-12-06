@@ -1,5 +1,6 @@
 ---
 lang: fr
+seo_title: "CV complet"
 ref: cv
 space: research
 layout: cv-full

@@ -9,9 +9,9 @@
 # Basic Site Settings
 locale                   : "en-US" # labels of the legacy AcademicPages templates (English pages); the site language is set per page (`lang`, en by default)
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Geovany Batista Polo LAGUERRE"
-title_separator          : "-"
-name                     : &name "Geovany Batista Polo LAGUERRE"
+title                    : &name "Geovany Laguerre" # displayed name; the other forms are in _data/identity.yml
+title_separator          : "|"
+name                     : *name
 description              : &description "Software & Data Engineer: C#/.NET, Java, Python, TypeScript, SQL. From mathematical model to production system."
 url                      : https://geovanylaguerre.net # Canonical base URL used for sitemaps, canonical links, and structured data
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
@@ -24,7 +24,7 @@ repository               : "Geobatpo07/geobatpo07.github.io"
 author:
   # Biographic information
   avatar           : "Geo_04.jpg"
-  name             : "Geovany Batista Polo LAGUERRE"
+  name             : *name
   pronouns         : "he/him"  
   bio              : "Software & Data Engineer | C#/.NET, Java, Python, TypeScript, SQL | Master's in Mathematics and Applications"
   location         : "Paris, France"
@@ -162,7 +162,7 @@ og_description           : "Geovany Laguerre, software and data engineer: applic
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
   type                   : Person
-  name                   : "Geovany Batista Polo LAGUERRE"
+  name                   : *name
   links:
     - "https://github.com/Geobatpo07"
     - "https://www.linkedin.com/in/geobatpo07"

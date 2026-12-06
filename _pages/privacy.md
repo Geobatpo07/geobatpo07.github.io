@@ -16,7 +16,7 @@ author_profile: false
 
 This website is a personal portfolio. It has no user accounts, no newsletter and no payments, and it stores no personal data itself. This page describes, for each situation, which data may be processed, by whom and why.
 
-**Controller:** Geovany Batista Polo Laguerre, [{{ site.author.email }}](mailto:{{ site.author.email }}).
+**Controller:** {{ site.data.identity.full_name }}, [{{ site.author.email }}](mailto:{{ site.author.email }}).
 
 ## 1. Visiting the website (hosting)
 
