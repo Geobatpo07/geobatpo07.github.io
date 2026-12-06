@@ -8,7 +8,7 @@ Tout le contenu structuré du site (portail, trois espaces, CV) est décrit **un
 | `_data/projects.yml` | Projets, rang par espace, CV qui les listent |
 | `_data/tracks.yml` | Les trois espaces : titre, accroche, icône, menu, page contact, SEO, mise en page du CV |
 | `_data/teachingSubjects.yml` | Matières enseignées (`/teaching/`) |
-| `_data/identity.yml` | Formes du nom (CV, nom complet, données structurées) ; le nom affiché est `title` dans `_config.yml`. `seo_title` dans le front matter remplace le `<title>` d'une page |
+| `_data/identity.yml` | Formes du nom (CV, nom complet, données structurées) ; le nom affiché est `title` dans `_config.yml`. `seo_title` dans le front matter remplace le titre de la page dans `<title>` (le nom du site reste ajouté) |
 | `_data/i18n.yml` | Libellés de l'interface (boutons, titres de sections, mois) |
 
 `resume.yml` est préparé par le moteur `_plugins/resume_engine.rb` (libellés de dates, références de puces, frise, années d'expérience) et vérifié en CI par `scripts/validate_resume.rb`, avant le build.
