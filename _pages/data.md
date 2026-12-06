@@ -1,4 +1,6 @@
 ---
+robots: "noindex,follow"
+sitemap: false
 layout: track
 track: data
 lang: en

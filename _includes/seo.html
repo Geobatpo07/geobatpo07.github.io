@@ -8,7 +8,9 @@
 {% if page.layout == "contact" %}{% assign seo_contact = site.data.tracks[page.space].contact %}{% endif %}
 
 {% assign seo_title = site.title %}
-{% if page.layout == "portal" %}
+{% if page.layout == "portal" and page.seo_title %}
+  {% assign seo_title = page.seo_title %}
+{% elsif page.layout == "portal" %}
   {% assign seo_title = site.title | append: " " | append: site.title_separator | append: " " | append: site.data.i18n[seo_lang].headline %}
 {% elsif seo_track %}
   {% assign seo_title = seo_track.seo_title[seo_lang] | append: " " | append: site.title_separator | append: " " | append: site.title %}
@@ -43,9 +45,9 @@
 
 {% assign default_robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" %}
 {% assign robots_content = page.robots | default: default_robots %}
-{% if page.noindex == true or page.sitemap == false or page.url == "/404.html" %}
+{% unless page.robots %}{% if page.noindex == true or page.sitemap == false or page.url == "/404.html" %}
   {% assign robots_content = "noindex,nofollow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" %}
-{% endif %}
+{% endif %}{% endunless %}
 
 {% assign twitter_site = site.twitter.username | replace: "@", "" %}
 {% assign seo_author_twitter = page.author.twitter | default: site.author.twitter | default: "" | replace: "@", "" %}
