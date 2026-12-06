@@ -1,5 +1,6 @@
 ---
 lang: fr
+seo_title: "Geo Portfolio : étude de cas"
 ref: project-geo-portfolio
 title: "Geo Portfolio"
 excerpt: "Un site Next.js et TypeScript pour présenter des projets de data engineering, d'apprentissage automatique et de calcul scientifique."

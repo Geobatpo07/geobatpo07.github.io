@@ -10,9 +10,9 @@ sitemap: false
 {%- assign fr = site.data.i18n.fr -%}
 {%- assign en = site.data.i18n.en -%}
 {%- assign r = site.data.resume -%}
-# {{ r.name }}
+# {{ site.author.name }}
 
-> Personal portfolio of {{ r.name }}: software engineering (C#/.NET, Java, TypeScript), data engineering and analytics (Microsoft Fabric, Power BI, SQL, Python), and research in applied mathematics (mathematical modelling, scientific computing) with teaching. The site is in English (at the root) and French (under /fr/). Portfolio personnel, en anglais à la racine et en français sous /fr/.
+> Personal portfolio of {{ site.author.name }} ({{ site.data.identity.full_name }}): software engineering (C#/.NET, Java, TypeScript), data engineering and analytics (Microsoft Fabric, Power BI, SQL, Python), and research in applied mathematics (mathematical modelling, scientific computing) with teaching. The site is in English (at the root) and French (under /fr/). Portfolio personnel, en anglais à la racine et en français sous /fr/.
 
 The site has three independent spaces, one per career track, each with its experience, projects, skills, education, certifications, a contact page and a generated CV (PDF). The portal at the root lists the three spaces.
 

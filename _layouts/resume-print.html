@@ -19,7 +19,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ r.name }} · {{ r.profile_headline[lang] }}</title>
+  <title>{{ site.data.identity.cv_name }} · {{ r.profile_headline[lang] }}</title>
   <meta name="robots" content="noindex,nofollow">
   {% include hreflang.html %}
   <link rel="stylesheet" href="{{ '/assets/css/resume.css' | relative_url }}">
@@ -28,7 +28,7 @@
 <div class="resume">
 
   <header class="resume__header">
-    <p class="resume__name">{{ r.name }}</p>
+    <p class="resume__name">{{ site.data.identity.cv_name }}</p>
     <p class="resume__title">{{ r.profile_headline[lang] }}</p>
     <p class="resume__contact">
       {% if r.location %}<span>{{ r.location }}</span>{% endif %}
