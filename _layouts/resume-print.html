@@ -31,7 +31,7 @@
     <p class="resume__name">{{ site.data.identity.cv_name }}</p>
     <p class="resume__title">{{ r.profile_headline[lang] }}</p>
     <p class="resume__contact">
-      {% if r.location %}<span>{{ r.location }}</span>{% endif %}
+      <span>{{ t.cv_location }}</span>
       {% if r.email %}<span><a href="{{ r.email }}">{{ r.email | remove: "mailto:" }}</a></span>{% endif %}
       {% if site.url %}<span><a href="{{ site.url }}">{{ site.url | remove: "https://" | remove: "http://" }}</a></span>{% endif %}
       {% if r.github %}<span><a href="{{ r.github }}">{{ r.github | remove: "https://" }}</a></span>{% endif %}
