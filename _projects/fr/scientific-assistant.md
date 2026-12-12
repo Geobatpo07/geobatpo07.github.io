@@ -1,5 +1,6 @@
 ---
 lang: fr
+seo_title: "Scientific Assistant : étude de cas"
 ref: project-scientific-assistant
 title: "Scientific Assistant"
 excerpt: "Un cadre multi-agents qui fonctionne en local et associe mathématiques symboliques, méthodes numériques et analyse documentaire au service d'une recherche reproductible."

@@ -1,5 +1,6 @@
 ---
 lang: fr
+seo_title: "Medical Triage System : étude de cas"
 ref: project-medical-triage-system
 title: "Medical Triage System"
 excerpt: "Un outil d'aide à la décision en C++ qui s'appuie sur un modèle Random Forest pour aider à prioriser les patients au pré-triage en contexte d'urgence."

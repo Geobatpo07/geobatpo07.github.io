@@ -16,7 +16,7 @@ redirect_from:
 
 Le site geovanylaguerre.net est un site personnel, non commercial, édité par un particulier :
 
-- **Éditeur et directeur de la publication :** Geovany Batista Polo Laguerre
+- **Éditeur et directeur de la publication :** {{ site.data.identity.full_name }}
 - **Contact :** [{{ site.author.email }}](mailto:{{ site.author.email }})
 
 ## Hébergement

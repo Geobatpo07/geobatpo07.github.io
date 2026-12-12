@@ -1,0 +1,6 @@
+# Forms of the name other than the displayed one (_config.yml `title`).
+cv_name: "Geovany LAGUERRE"                    # generated CVs
+full_name: "Geovany Batista Polo Laguerre"     # home page, legal pages, JSON-LD
+index_name: "Laguerre Geovany Batista Polo"    # JSON-LD only
+given_name: "Geovany Batista Polo"
+family_name: "Laguerre"

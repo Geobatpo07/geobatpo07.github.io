@@ -14,15 +14,15 @@ space: portal
 {% assign lang = page.lang | default: "en" %}
 {% assign t = site.data.i18n[lang] %}
 {% assign h = t.home %}
-{% assign display_name = site.author.name | replace: "LAGUERRE", "Laguerre" %}
+{% assign display_name = site.author.name %}
 
 <main id="main" class="home">
   <section class="home-hero" aria-labelledby="home-title">
     {% include home-wave.html %}
     <div class="home-hero__text">
-      <h1 class="home-hero__title" id="home-title">{{ t.headline }}</h1>
+      <h1 class="home-hero__title" id="home-title"><span class="home-hero__name">{{ display_name }}</span> {{ t.headline }}</h1>
       <p class="home-hero__tagline">{{ t.eyebrow }}</p>
-      <p class="home-hero__lead">{{ h.lead }}</p>
+      <p class="home-hero__lead">{{ h.intro_name | replace: "%name", site.data.identity.full_name }} {{ h.lead }}</p>
       <div class="home-hero__actions">
         <a class="btn" href="#contact">{{ h.cta_contact }}</a>
         <a class="home-hero__link" href="#projects">{{ h.cta_projects }}</a>

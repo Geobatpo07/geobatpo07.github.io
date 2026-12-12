@@ -1,5 +1,6 @@
 ---
 lang: fr
+seo_title: "Modélisation de l'exposition humaine au chlordécone (prépublication)"
 ref: pub-chlordecone-preprint
 title: "Modélisation de l'exposition humaine au chlordécone"
 collection: publications

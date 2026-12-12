@@ -8,19 +8,26 @@
 {% if page.layout == "contact" %}{% assign seo_contact = site.data.tracks[page.space].contact %}{% endif %}
 
 {% assign seo_title = site.title %}
-{% if seo_track %}
+{% if page.layout == "portal" and page.seo_title %}
+  {% assign seo_title = page.seo_title %}
+{% elsif page.layout == "portal" %}
+  {% assign seo_title = site.title | append: " " | append: site.title_separator | append: " " | append: site.data.i18n[seo_lang].headline %}
+{% elsif seo_track %}
   {% assign seo_title = seo_track.seo_title[seo_lang] | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% elsif seo_contact %}
   {% assign seo_title = seo_contact.title[seo_lang] | append: " " | append: site.title_separator | append: " " | append: site.title %}
-{% elsif page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+{% elsif page.seo_title or page.title %}
+  {% assign seo_title = page.seo_title | default: page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
-{% assign seo_title = seo_title | markdownify | strip_html | strip_newlines | escape_once %}
+{% comment %} A bare pipe would make kramdown read the title as a table. seo_title_text is the unescaped form, for JSON-LD. {% endcomment %}
+{% assign seo_title_text = seo_title | replace: "|", "\|" | markdownify | strip_html | strip_newlines | replace: "&amp;", "&" | strip %}
+{% assign seo_title = seo_title_text | escape_once %}
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.og_description | default: site.description %}
 {% if seo_track %}{% assign seo_description = seo_track.seo_description[seo_lang] %}{% endif %}
 {% if seo_contact %}{% assign seo_description = seo_contact.seo_description[seo_lang] %}{% endif %}
-{% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
+{% assign seo_description_text = seo_description | markdownify | strip_html | strip_newlines | replace: "&amp;", "&" | strip %}
+{% assign seo_description = seo_description_text | escape_once %}
 
 {% assign seo_image = page.header.image | default: page.header.overlay_image | default: page.image.path | default: page.image | default: site.og_image %}
 {% assign seo_image_url = "" %}
@@ -38,9 +45,9 @@
 
 {% assign default_robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" %}
 {% assign robots_content = page.robots | default: default_robots %}
-{% if page.noindex == true or page.sitemap == false or page.url == "/404.html" %}
+{% unless page.robots %}{% if page.noindex == true or page.sitemap == false or page.url == "/404.html" %}
   {% assign robots_content = "noindex,nofollow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" %}
-{% endif %}
+{% endif %}{% endunless %}
 
 {% assign twitter_site = site.twitter.username | replace: "@", "" %}
 {% assign seo_author_twitter = page.author.twitter | default: site.author.twitter | default: "" | replace: "@", "" %}
@@ -73,7 +80,8 @@
 <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
 {% if seo_image_url != "" %}
   <meta property="og:image" content="{{ seo_image_url }}">
-  <meta property="og:image:alt" content="{{ page.title | default: site.title | escape_once }}">
+  <meta property="og:image:alt" content="{{ site.data.i18n[seo_lang].home.portrait_alt | escape_once }}">
+  <meta name="twitter:image:alt" content="{{ site.data.i18n[seo_lang].home.portrait_alt | escape_once }}">
 {% endif %}
 
 <meta name="twitter:card" content="{% if seo_image_url != "" %}summary_large_image{% else %}summary{% endif %}">
@@ -159,9 +167,13 @@
     {
       "@type": "Person",
       "@id": {{ site.url | append: "/#person" | jsonify }},
-      "name": {{ site.author.name | default: site.name | jsonify }},
+      "name": {{ site.author.name | jsonify }},
+      "alternateName": [{{ site.data.identity.cv_name | jsonify }}, {{ site.data.identity.full_name | jsonify }}, {{ site.data.identity.index_name | jsonify }}],
+      "givenName": {{ site.data.identity.given_name | jsonify }},
+      "familyName": {{ site.data.identity.family_name | jsonify }},
       "url": {{ site.url | append: "/" | jsonify }},
-      "jobTitle": "Software & Data Engineer",
+      "image": {{ site.author.avatar | prepend: "/images/" | absolute_url | jsonify }},
+      "jobTitle": {{ site.data.i18n.en.headline | jsonify }},
       "affiliation": {
         "@type": "Organization",
         "name": {{ site.author.employer | jsonify }}
@@ -175,11 +187,12 @@
       "sameAs": {{ site.social.links | jsonify }}
     },
     {
-      "@type": "WebPage",
+      "@type": "{% if page.layout == 'portal' %}ProfilePage{% else %}WebPage{% endif %}",{% if page.layout == "portal" %}
+      "mainEntity": { "@id": {{ site.url | append: "/#person" | jsonify }} },{% endif %}
       "@id": {{ canonical_url | append: "#webpage" | jsonify }},
       "url": {{ page.canonical_url | default: canonical_url | jsonify }},
-      "name": {{ seo_title | jsonify }},
-      "description": {{ seo_description | jsonify }},
+      "name": {{ seo_title_text | jsonify }},
+      "description": {{ seo_description_text | jsonify }},
       "isPartOf": { "@id": {{ site.url | append: "/#website" | jsonify }} },
       "about": { "@id": {{ site.url | append: "/#person" | jsonify }} },
       "inLanguage": {{ seo_lang | jsonify }}{% if breadcrumb_count > 0 %},
@@ -195,19 +208,13 @@
     {
       "@type": "Article",
       "@id": {{ canonical_url | append: "#article" | jsonify }},
-      "headline": {{ seo_title | jsonify }},
-      "description": {{ seo_description | jsonify }},
+      "headline": {{ seo_title_text | jsonify }},
+      "description": {{ seo_description_text | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
       "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
       "mainEntityOfPage": { "@id": {{ canonical_url | append: "#webpage" | jsonify }} },
-      "author": {
-        "@type": "Person",
-        "name": {{ site.author.name | default: site.name | jsonify }}
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": {{ site.author.name | default: site.name | jsonify }}
-      }{% if seo_image_url != "" %},
+      "author": { "@id": {{ site.url | append: "/#person" | jsonify }} },
+      "publisher": { "@id": {{ site.url | append: "/#person" | jsonify }} }{% if seo_image_url != "" %},
       "image": [{{ seo_image_url | jsonify }}]
       {% endif %}
     }

@@ -14,7 +14,7 @@ author_profile: false
 
 Ce site est un portfolio personnel. Il n'a ni compte utilisateur, ni newsletter, ni paiement, et ne stocke lui-même aucune donnée personnelle. Cette page décrit, pour chaque situation, les données qui peuvent être traitées, par qui et pourquoi.
 
-**Responsable du traitement :** Geovany Batista Polo Laguerre, [{{ site.author.email }}](mailto:{{ site.author.email }}).
+**Responsable du traitement :** {{ site.data.identity.full_name }}, [{{ site.author.email }}](mailto:{{ site.author.email }}).
 
 ## 1. Consultation du site (hébergement)
 

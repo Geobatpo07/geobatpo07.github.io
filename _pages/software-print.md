@@ -1,4 +1,5 @@
 ---
+robots: "noindex,follow"
 layout: cv-print
 space: software
 lang: en

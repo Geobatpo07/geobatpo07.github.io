@@ -1,5 +1,6 @@
 ---
 lang: fr
+seo_title: "Exploring Finite Fields and Their Character Theory (présentation)"
 ref: pub-finite-fields
 title: "Exploring Finite Fields and Their Character Theory"
 collection: publications

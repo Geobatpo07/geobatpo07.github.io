@@ -1,5 +1,6 @@
 ---
 lang: fr
+seo_title: "DataHut-DuckHouse : étude de cas"
 ref: project-datahut
 title: "DataHut-DuckHouse"
 excerpt: "Une plateforme analytique modulaire et multi-tenant, pensée d'abord pour la reproductibilité : l'infrastructure de données sur laquelle repose le reste de ces travaux."

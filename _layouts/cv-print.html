@@ -26,7 +26,7 @@
 {% assign summary_key = track_key | append: "_summary" %}
 {% assign headline = resume[headline_key] %}
 {% assign summary = resume[summary_key] %}
-{% assign display_name = site.author.name | replace: "LAGUERRE", "Laguerre" %}
+{% assign display_name = site.data.identity.cv_name %}
 {% assign sort_key = "tracks." | append: track_key %}
 {% assign bullets_key = track_key | append: "_bullets" %}
 {% assign rank_key = track_key | append: "_rank" %}
@@ -37,7 +37,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ display_name }} · {{ headline[lang] }}</title>
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="noindex,follow">
   {% include hreflang.html %}
   <meta name="cv-file" content="{{ track.cv_file }}_{{ lang | upcase }}.pdf">
   <meta name="cv-max-pages" content="{{ cv.max_pages }}">

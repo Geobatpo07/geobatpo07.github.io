@@ -10,7 +10,7 @@
 {% endcomment %}
 {% assign lang = page.lang | default: "en" %}
 {% assign t = site.data.i18n[lang] %}
-{% assign display_name = site.author.name | replace: "LAGUERRE", "Laguerre" %}
+{% assign display_name = site.author.name %}
 {% assign space = site.data.tracks[chrome] %}
 
 {% if space %}

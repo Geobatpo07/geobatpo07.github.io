@@ -14,8 +14,6 @@
 # Order: the order of this file is the display order everywhere.
 # ==========================================================================
 
-name: "Geovany Batista Polo Laguerre"
-location: "Paris, France"
 email: "mailto:geovanylaguerre@proton.me"
 linkedin: "https://www.linkedin.com/in/geobatpo07"
 github: "https://github.com/Geobatpo07"
@@ -87,8 +85,8 @@ experience:
     location: { fr: "À distance", en: "Remote" }
     sector: { fr: "Secteur santé", en: "Healthcare sector" }
     software_bullets:
-      - fr: "Migration d'une application PHP historique vers Java, avec reprise des données et maintien des interfaces existantes."
-        en: "Migrated a legacy PHP application to Java, including data migration and preservation of existing interfaces."
+      - fr: "Migration d'une application historique vers Java, avec reprise des données et maintien des interfaces existantes."
+        en: "Migrated a legacy application to Java, including data migration and preservation of existing interfaces."
       - fr: "Microservices et API REST (Spring Boot, ASP.NET Core), messagerie RabbitMQ, conteneurs Docker sous Linux, supervision avec Grafana."
         en: "Microservices and REST APIs (Spring Boot, ASP.NET Core), RabbitMQ messaging, Docker containers on Linux, monitoring with Grafana."
       - fr: "Développement d'applications C# / ASP.NET Core / Blazor : SALVH/OpenMRS Management et la plateforme de reporting RADAR."

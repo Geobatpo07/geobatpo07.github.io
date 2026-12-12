@@ -10,17 +10,9 @@ sitemap: false
 {%- assign fr = site.data.i18n.fr -%}
 {%- assign en = site.data.i18n.en -%}
 {%- assign r = site.data.resume -%}
-# {{ r.name }}
+# {{ site.author.name }}
 
-> Personal portfolio of {{ r.name }}: software engineering (C#/.NET, Java, TypeScript), data engineering and analytics (Microsoft Fabric, Power BI, SQL, Python), and research in applied mathematics (mathematical modelling, scientific computing) with teaching. The site is in English (at the root) and French (under /fr/). Portfolio personnel, en anglais à la racine et en français sous /fr/.
-
-The site has three independent spaces, one per career track, each with its experience, projects, skills, education, certifications, a contact page and a generated CV (PDF). The portal at the root lists the three spaces.
-
-## Spaces / Espaces
-{% for entry in site.data.tracks %}{% assign track = entry[1] %}
-- [{{ track.title.en }}]({{ site.url }}{{ track.url }}): {{ track.tagline.en }}
-- [{{ track.title.fr }}]({{ site.url }}/fr{{ track.url }}): {{ track.tagline.fr }}
-{%- endfor %}
+> Personal portfolio of {{ site.author.name }} ({{ site.data.identity.full_name }}): software engineering (C#/.NET, Java, TypeScript), data engineering and analytics (Microsoft Fabric, Power BI, SQL, Python), and research in applied mathematics (mathematical modelling, scientific computing) with teaching. The site is in English (at the root) and French (under /fr/). Portfolio personnel, en anglais à la racine et en français sous /fr/.
 
 ## CVs (PDF)
 {% for entry in site.data.tracks %}{% assign track = entry[1] %}
@@ -52,7 +44,6 @@ French versions: same paths under /fr/ (for example {{ site.url }}/fr/projects/d
 ## Contact
 
 - Email: {{ site.author.email }}
-- Contact pages: [software]({{ site.url }}/software/contact/), [data]({{ site.url }}/data/contact/), [research]({{ site.url }}/research/contact/) (French: same paths under /fr/)
 - LinkedIn: https://www.linkedin.com/in/{{ site.author.linkedin }}
 - GitHub: https://github.com/{{ site.author.github }}
 - Blog: {{ site.author.geo_stories }}

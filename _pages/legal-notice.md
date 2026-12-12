@@ -16,7 +16,7 @@ redirect_from:
 
 geovanylaguerre.net is a personal, non-commercial website published by a private individual:
 
-- **Publisher and publication director:** Geovany Batista Polo Laguerre
+- **Publisher and publication director:** {{ site.data.identity.full_name }}
 - **Contact:** [{{ site.author.email }}](mailto:{{ site.author.email }})
 
 ## Hosting
